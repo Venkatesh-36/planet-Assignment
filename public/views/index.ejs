@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/c4b356fc4f.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>planet</title>
+    <script src="/js/script.js" defer></script>
+    <script>
+        const backColor= <%- JSON.stringify(bColor)%>;
+        const currentData= <%- JSON.stringify(planetData)%>;
+    </script>
+</head>
+<body>
+    <div id="navi">
+        <div id="logo">THE PLANETS</div>
+        <nav>
+            <a href="/mercury">Mercury</a>
+            <a href="/venus">Venus</a>
+            <a href="/earth">Earth</a>
+            <a href="/mars">Mars</a>
+            <a href="/jupiter">Jupiter</a>
+            <a href="/saturn">Saturn</a>
+            <a href="/uranus">Uranus</a>
+            <a href="/neptune">Neptune</a>
+        </nav>
+    </div>
+    <hr>
+    <div id="body">
+        <div id="img">
+            <img src='images/<%= planetData.images.planet %>' alt="Planet" id="pic">
+            <p id="image"></p>
+        </div>
+        <div id="content">
+            <h1 id="planet"><%=planetData.name%></h1>
+            <div id="data"><%=planetData.overview.content%></div>
+            <div id="source">Soruce : <a href="<%=planetData.overview.source%>" target="_blank">Wikipidia<i class="fa-solid fa-square-arrow-up-right" style="color: #ffffff;"></i></a></div>
+            <button id="overview">OVERVIEW</button><br>
+            <button id="structure">INTERNAL STRUCTURE</button><br>
+            <button id="geology">SURFACE GEOLOGY</button>
+        </div>
+    </div>
+    <div id="boxes">
+        <div class="box">
+            <p>ROTATIONAL TIME</p>
+            <h1><%=planetData.rotation%></h1>
+        </div>
+        <div class="box">
+            <p>REVALUATION TIME</p>
+            <h1><%=planetData.revolution%></h1>
+        </div>
+        <div class="box">
+            <p>RADIUS</p>
+            <h1><%=planetData.radius%></h1>
+        </div>
+        <div class="box">
+            <p>AVERAGE TEMP.</p>
+            <h1><%=planetData.temperature%></h1>
+        </div>
+    </div>
+</body>
+</html>
